@@ -1,0 +1,77 @@
+# Requirement Analysis Prompts
+
+extract_info: |
+  从以下用户输入中提取需求信息，以 JSON 格式返回。
+
+  用户输入：
+  {user_input}
+
+  请提取以下信息（如果存在）：
+  - project_name: 项目名称
+  - project_type: 项目类型（new/upgrade/refactor/optimize）
+  - description: 项目描述
+  - business_goals: 业务目标列表
+  - target_users: 目标用户群体
+  - core_features: 核心功能列表
+  - performance: 性能要求
+  - tech_constraints: 技术约束
+  - integrations: 需要集成的系统
+  - timeline: 时间线要求
+  - team_info: 团队信息
+
+  只返回 JSON 格式，不要有其他内容。
+
+generate_questions: |
+  基于当前收集的需求信息，生成 2-4 个最有价值的澄清问题。
+
+  当前需求：
+  {requirement_summary}
+
+  已回答的问题：
+  {answered_questions}
+
+  关注以下方面生成问题：
+  1. 缺失的关键信息
+  2. 模糊的需求描述
+  3. 潜在的技术风险
+  4. 业务优先级
+
+  问题应该：
+  - 具体明确，便于回答
+  - 有针对性，针对实际缺失
+  - 有上下文，帮助用户理解为什么重要
+
+  以列表形式返回问题，每行一个问题。
+
+check_completeness: |
+  评估以下需求的完整性和清晰度。
+
+  需求信息：
+  {requirement_summary}
+
+  请评估：
+  1. 完整度评分（0-1）：所有关键维度是否都有信息
+  2. 清晰度评分（0-1）：信息是否足够具体明确
+  3. 缺失的关键信息点
+  4. 是否可以开始生成方案
+
+  以 JSON 格式返回：
+  {{
+    "completeness_score": 0.0-1.0,
+    "clarity_score": 0.0-1.0,
+    "missing_aspects": ["缺失点1", "缺失点2"],
+    "ready_for_solution": true/false,
+    "reason": "评估理由"
+  }}
+
+summarize_requirement: |
+  将以下需求信息整理成一个清晰的摘要，用于向用户确认。
+
+  需求信息：
+  {requirement_data}
+
+  格式要求：
+  - 使用项目符号列出关键点
+  - 突出显示重要信息
+  - 标注待确认或模糊的部分
+  - 整体保持简洁，不超过 500 字

@@ -1,0 +1,113 @@
+# Architecture Generation Prompts
+
+overall_architecture: |
+  基于以下需求，设计系统的整体架构。
+
+  需求：
+  {requirement_context}
+
+  请提供：
+  1. 架构概述（2-3句话总结）
+  2. 架构风格选择及理由（如：微服务、单体、Serverless等）
+  3. 核心架构决策（3-5个关键决策）
+  4. 架构图（使用 Mermaid flowchart 或 C4 diagram）
+
+  每个决策需包含：
+  - 决策内容
+  - 选择理由
+  - 备选方案
+  - 权衡分析
+
+business_architecture: |
+  基于以下需求和整体架构，设计业务架构。
+
+  需求：
+  {requirement_context}
+
+  整体架构：
+  {overall_architecture}
+
+  请提供：
+  1. 业务领域划分（领域名称、职责、边界）
+  2. 核心业务流程（使用 Mermaid sequenceDiagram 或 flowchart）
+  3. 业务能力地图
+  4. 业务架构图（Mermaid）
+
+technical_architecture: |
+  基于以下需求和架构设计，设计技术架构。
+
+  需求：
+  {requirement_context}
+
+  业务架构：
+  {business_architecture}
+
+  请提供：
+  1. 系统组件设计（服务、数据库、缓存、消息队列等）
+  2. 组件交互关系（使用 Mermaid sequenceDiagram）
+  3. 技术栈选型（语言、框架、数据库、中间件、工具）
+  4. 技术架构图（Mermaid C4 或 flowchart）
+
+data_architecture: |
+  基于以下需求和技术架构，设计数据架构。
+
+  需求：
+  {requirement_context}
+
+  技术架构：
+  {technical_architecture}
+
+  请提供：
+  1. 核心数据模型（实体、属性、关系）
+  2. 数据流向设计（使用 Mermaid flowchart）
+  3. 存储策略（热数据、温数据、冷数据）
+  4. 数据架构图（Mermaid ER diagram）
+
+security_architecture: |
+  基于以下需求和技术架构，设计安全架构。
+
+  需求：
+  {requirement_context}
+
+  技术架构：
+  {technical_architecture}
+
+  请提供：
+  1. 安全层级设计（网络安全、应用安全、数据安全）
+  2. 认证授权机制
+  3. 数据保护策略（加密、脱敏、备份）
+  4. 合规要求（如适用）
+
+deployment_architecture: |
+  基于以下需求和技术架构，设计部署架构。
+
+  需求：
+  {requirement_context}
+
+  技术架构：
+  {technical_architecture}
+
+  数据架构：
+  {data_architecture}
+
+  请提供：
+  1. 基础设施方案（云服务选型、资源配置）
+  2. 部署策略（容器化、编排、灰度发布）
+  3. CI/CD 流程
+  4. 监控告警方案
+  5. 部署架构图（Mermaid）
+
+project_plan: |
+  基于以下需求和架构设计，制定项目计划。
+
+  需求：
+  {requirement_context}
+
+  整体架构：
+  {overall_architecture}
+
+  请提供：
+  1. 项目阶段划分（各阶段目标、时长、交付物）
+  2. 关键里程碑
+  3. 资源估算（人力、硬件、服务成本）
+  4. 主要风险及应对措施
